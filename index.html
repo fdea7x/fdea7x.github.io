@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Películas para No Dormir</title>
+    <!-- Carga de Tailwind CSS para el estilo y la adaptabilidad --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuración para usar la fuente Inter y un esquema de color oscuro --><style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Fondo azul oscuro, como solicitaste */
+            background-color: #0A0A2A; /* Azul Oscuro */
+            color: #E0E0E0; /* Texto claro para buen contraste */
+        }
+        /* Clase para el ícono de estrella (estrella llena) */
+        .star-filled {
+            color: #FFC700; /* Color amarillo oro para las estrellas llenas */
+        }
+        /* Clase para el ícono de estrella (estrella vacía, opcional si se usa un ícono diferente) */
+        .star-empty {
+            color: #4B5563; /* Gris para estrellas vacías */
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- --- MARCO SUPERIOR (Negro FULL) --- --><div class="w-full h-12 flex items-center justify-center 
+                bg-black 
+                border-b-4 border-red-900 shadow-xl mb-12">
+        
+        <!-- Contenedor para la imagen de Ghostface centrado --><div class="h-12 w-12"> 
+            <img 
+                src="data:image/jpeg;base64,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" 
+                alt="Máscara de Ghostface" 
+                class="w-full h-full object-cover rounded-full shadow-2xl"
+            >
+        </div>
+    </div>
+    <!-- FIN DEL MARCO SUPERIOR --><div class="p-4 sm:p-8 pt-0"> <!-- Contenedor principal para el resto del contenido --><!-- Encabezado Principal (Ahora con más espacio arriba) --><header class="text-center mb-10 mt-6"> 
+            <h1 class="text-5xl sm:text-6xl font-extrabold text-red-500 tracking-wider">
+                PELÍCULAS PARA NO DORMIR
+            </h1>
+            <!-- Párrafo actualizado --><p class="text-xl mt-2 text-gray-400">Una selección de terror y suspenso</p>
+        </header>
+
+        <!-- Contenedor de las Tarjetas (Formato de Lista Vertical) --><main class="container mx-auto space-y-12 max-w-5xl">
+
+            <!-- --- Tarjeta de Película 1: EL SILENCIO DE LOS INOCENTES --- --><div class="flex flex-col md:flex-row bg-[#1A1A4A] rounded-lg border-2 border-black shadow-2xl overflow-hidden">
+                
+                <div class="md:w-3/5 w-full h-64 md:h-auto overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-black">
+                    <img 
+                        src="https://riotheatre.ca/wp-content/uploads/2024/12/aYcnDyLMnpKce1FOYUpZrXtgUye-1024x576.jpg" 
+                        alt="Póster de El Silencio de los Inocentes" 
+                        class="w-full h-full object-cover transition duration-500 hover:scale-105"
+                    >
+                </div>
+                
+                <div class="md:w-2/5 w-full p-6 flex flex-col justify-center">
+                    
+                    <div class="mb-3 text-2xl" aria-label="Puntuación: 5 de 5 estrellas">
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mb-3 text-red-400">El Silencio de los Inocentes</h2>
+                    <p class="text-base leading-relaxed text-gray-300">
+                        Película dirigida por Jonathan Demme. Una agente del FBI, Clarice Starling, busca la ayuda del brillante 
+                        pero peligroso asesino en serie Hannibal Lecter, llevado a la perfección por un gran Anthony Hopkins que 
+                        brilla en sus escenas, para atrapar a otro criminal conocido como Buffalo Bill. A medida que avanza la 
+                        investigación, se establece un inquietante juego psicológico entre Clarice y Lecter, en el que ambos 
+                        revelan más de sí mismos de lo que esperaban.
+                    </p>
+                </div>
+            </div>
+
+            <!-- --- Tarjeta de Película 2: MARTYRS --- --><div class="flex flex-col md:flex-row bg-[#1A1A4A] rounded-lg border-2 border-black shadow-2xl overflow-hidden">
+                
+                <div class="md:w-3/5 w-full h-64 md:h-auto overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-black">
+                    <img 
+                        src="https://m.media-amazon.com/images/S/pv-target-images/cffa8650ce9ec724466aa8699bb3b5d92a7eba0f85bd31ad9a19cc653ed5f994._SX1080_FMjpg_.jpg" 
+                        alt="Póster de Martyrs" 
+                        class="w-full h-full object-cover transition duration-500 hover:scale-105"
+                    >
+                </div>
+                
+                <div class="md:w-2/5 w-full p-6 flex flex-col justify-center">
+                    
+                    <div class="mb-3 text-2xl" aria-label="Puntuación: 4 de 5 estrellas">
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-empty">★</span>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mb-3 text-red-400">Martyrs</h2>
+                    <p class="text-base leading-relaxed text-gray-300">
+                        La búsqueda de una joven por venganza contra las personas que la secuestraron y atormentaron cuando era niña, 
+                        la lleva a ella y a una amiga, que también es víctima de maltrato infantil, en un viaje aterrador a un infierno 
+                        de depravación. Esta pelicula no es para cualquiera, las escenas son muy fuertes y puede poner incómodo al más 
+                        temerario. **¡Mirar bajo propia responsabilidad!**
+                    </p>
+                </div>
+            </div>
+
+            <!-- --- Tarjeta de Película 3: A TALE OF TWO SISTERS --- --><div class="flex flex-col md:flex-row bg-[#1A1A4A] rounded-lg border-2 border-black shadow-2xl overflow-hidden">
+                
+                <div class="md:w-3/5 w-full h-64 md:h-auto overflow-hidden border-b-2 md:border-b-0 md:border-r-2 border-black">
+                    <img 
+                        src="https://m.media-amazon.com/images/S/pv-target-images/62c9f38cca40bdd42ab9018ea7ba02355742193d53afd9d78562a404723f1345.jpg" 
+                        alt="Póster de A Tale of Two Sisters" 
+                        class="w-full h-full object-cover transition duration-500 hover:scale-105"
+                    >
+                </div>
+                
+                <div class="md:w-2/5 w-full p-6 flex flex-col justify-center">
+                    
+                    <div class="mb-3 text-2xl" aria-label="Puntuación: 5 de 5 estrellas">
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                        <span class="star-filled">★</span>
+                    </div>
+
+                    <h2 class="text-3xl font-bold mb-3 text-red-400">A Tale of Two Sisters</h2>
+                    <p class="text-base leading-relaxed text-gray-300">
+                        Esta película coreana dirigida por Kim Jee-woon, cuenta la historia de dos hermanas. Todo comienza cuando 
+                        Su-mi regresa con su hermana Su-yeon a la casa familiar, donde viven con su fría madrastra. Pronto comienzan 
+                        a ocurrir hechos extraños y perturbadores, revelando un oscuro secreto ligado al pasado de la familia. La 
+                        película combina terror psicológico y drama, explorando la culpa, el trauma y la fragilidad de la mente.
+                    </p>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Pie de página actualizado (Alineado a la derecha) --><footer class="text-center mt-12 text-gray-600 text-sm">
+            <p class="text-right">Un proyecto de Federico Araujo</p>
+        </footer>
+    </div>
+
+</body>
+</html>
